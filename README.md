@@ -19,6 +19,8 @@ gpu/index.html  # NVIDIA GPU 对比工具，数据已内嵌
 
 GPU 页来自 GPUCompare 项目的 `dist/gpu-compare.html`。首页显示当前型号数和数据快照日期。
 
+参数矩阵和速览卡片显示中国大陆（¥）与美国（US$）的首发建议零售价（MSRP）。点击金额可核对来源。“—”表示当地未发售或没有查到可靠的单卡建议价。CSV 将人民币和美元金额分列，并附上对应的来源链接。
+
 ## 发布
 
 在仓库的 **Settings → Pages** 中，将 Source 设为 **Deploy from a branch**，选择 **main / (root)**。以后每次推送到 `main`，GitHub Pages 自动更新网站。
