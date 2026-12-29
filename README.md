@@ -5,6 +5,7 @@
 - 导航首页：https://mirdoch.github.io/
 - 第一个门户（GPU 对比）：https://mirdoch.github.io/gpu/
 - [V100 对比](https://mirdoch.github.io/gpu/?preset=v100) 会自动选中 Tesla V100 的 PCIe 和 SXM2 版本，每种各有 16 GB 与 32 GB 两档显存。
+- [Blackwell 对比](https://mirdoch.github.io/gpu/?preset=blackwell) 筛选整代显卡，预选 RTX 5090 D、5090 D v2、RTX PRO 6000D 和 RTX PRO 5500。搜索支持 `5090D`、`pro6000D` 和 `pro5500` 等简写。
 - 仓库：https://github.com/MirDoch/MirDoch.github.io
 
 ## 页面结构
@@ -42,10 +43,12 @@ node tools/merge.js
 node tools/build.js
 node tools/check.js
 node tools/render-test.js
+node tools/render-test.js --blackwell
+node tools/render-test.js --v100
 node tools/sync-portal.js
 git -C portal add index.html gpu/index.html
 git -C portal commit -m "Update GPU comparison page"
 git -C portal push
 ```
 
-`sync-portal.js` 会复制最新的单文件页面，并同步首页上的显卡数量与数据快照日期。网页数据来自 NVIDIA 官方资料，理论峰值与实际性能的差别、推算标记和来源链接保留在 GPU 页中。
+`sync-portal.js` 会复制最新的单文件页面，并同步首页上的显卡数量与数据快照日期。网页数据取自 NVIDIA 和板卡、服务器厂商的公开资料。推算值用 † 标明，未注明稀疏口径的服务器 Tensor 峰值单独展示。
