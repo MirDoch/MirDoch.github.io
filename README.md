@@ -4,6 +4,7 @@
 
 - 导航首页：https://mirdoch.github.io/
 - 第一个门户（GPU 对比）：https://mirdoch.github.io/gpu/
+- [V100 对比](https://mirdoch.github.io/gpu/?preset=v100) 会自动选中 Tesla V100 的 PCIe 和 SXM2 版本，每种各有 16 GB 与 32 GB 两档显存。
 - 仓库：https://github.com/MirDoch/MirDoch.github.io
 
 ## 页面结构
@@ -15,7 +16,7 @@ gpu/index.html  # NVIDIA GPU 对比工具，数据已内嵌
 .nojekyll       # 直接发布静态文件
 ```
 
-GPU 页来自现有 GPUCompare 项目的 `dist/gpu-compare.html`。初次发布保留该文件的完整内容，包含 46 款显卡，数据快照为 2026-10-03。
+GPU 页来自 GPUCompare 项目的 `dist/gpu-compare.html`。首页显示当前型号数和数据快照日期。
 
 ## 发布
 
@@ -36,6 +37,8 @@ GPU 页来自现有 GPUCompare 项目的 `dist/gpu-compare.html`。初次发布�
 在 GPUCompare 项目目录运行：
 
 ```powershell
+node tools/build-curated.js
+node tools/merge.js
 node tools/build.js
 node tools/check.js
 node tools/render-test.js
